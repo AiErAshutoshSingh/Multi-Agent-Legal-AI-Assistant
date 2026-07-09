@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Layer ────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    @apply scroll-smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-surface-900 text-gray-100 font-sans antialiased;
+    background: #0a0a0f;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-surface-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary-600; }
+
+  ::selection { @apply bg-primary-600/40 text-white; }
+}
+
+/* ─── Component Layer ───────────────────────────────────── */
+@layer components {
+  /* Glass Card */
+  .glass-card {
+    @apply rounded-2xl border border-white/[0.06] backdrop-blur-xl;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(99,102,241,0.3);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 20px rgba(99,102,241,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+    transform: translateY(-1px);
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-2.5 
+           text-sm font-semibold text-white rounded-xl
+           bg-primary-600 hover:bg-primary-500
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-surface-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    box-shadow: 0 0 20px rgba(99,102,241,0.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 30px rgba(99,102,241,0.4), 0 4px 12px rgba(0,0,0,0.3);
+    transform: translateY(-1px);
+  }
+
+  /* Ghost Button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+           text-sm font-medium text-gray-300 rounded-xl
+           border border-white/10 hover:border-white/20 hover:bg-white/5
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-white/20;
+  }
+
+  /* Input Field */
+  .input-field {
+    @apply w-full bg-surface-700 border border-white/10 rounded-xl
+           px-4 py-3 text-sm text-white placeholder-gray-500
+           focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500/50
+           transition-all duration-200;
+  }
+  .input-field:hover { @apply border-white/20; }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-primary { @apply badge bg-primary-500/15 text-primary-400 border border-primary-500/20; }
+  .badge-success { @apply badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/20; }
+  .badge-warning { @apply badge bg-amber-500/15 text-amber-400 border border-amber-500/20; }
+  .badge-danger  { @apply badge bg-red-500/15 text-red-400 border border-red-500/20; }
+  .badge-gray    { @apply badge bg-white/5 text-gray-400 border border-white/10; }
+
+  /* Sidebar Item */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl
+           text-sm font-medium text-gray-400
+           hover:text-white hover:bg-white/5
+           transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-item-active {
+    @apply sidebar-item text-white bg-primary-600/15 border border-primary-500/20;
+  }
+
+  /* Chat Message */
+  .message-user {
+    @apply ml-auto max-w-[80%] px-4 py-3 rounded-2xl rounded-tr-md
+           bg-primary-600 text-white text-sm leading-relaxed;
+  }
+  .message-assistant {
+    @apply max-w-[85%] px-5 py-4 rounded-2xl rounded-tl-md glass-card
+           text-sm leading-relaxed text-gray-200;
+  }
+
+  /* Glow Ring */
+  .glow-ring {
+    @apply relative;
+  }
+  .glow-ring::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300;
+    background: radial-gradient(ellipse at center, rgba(99,102,241,0.3) 0%, transparent 70%);
+  }
+  .glow-ring:focus-within::before { @apply opacity-100; }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+}
+
+/* ─── Aurora Background ─────────────────────────────────── */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  animation: aurora 8s ease-in-out infinite;
+}
+.aurora-orb-1 {
+  width: 600px; height: 600px;
+  top: -200px; left: -100px;
+  background: radial-gradient(circle, #6366f1, #4338ca);
+}
+.aurora-orb-2 {
+  width: 400px; height: 400px;
+  top: 20%; right: -100px;
+  background: radial-gradient(circle, #a855f7, #7e22ce);
+  animation-delay: -3s;
+}
+.aurora-orb-3 {
+  width: 300px; height: 300px;
+  bottom: -100px; left: 40%;
+  background: radial-gradient(circle, #3b82f6, #1d4ed8);
+  animation-delay: -6s;
+}
+
+/* ─── Typing Indicator ──────────────────────────────────── */
+.typing-indicator {
+  @apply flex items-center gap-1 px-4 py-3;
+}
+.typing-dot {
+  @apply w-2 h-2 rounded-full bg-primary-400;
+  animation: typingDot 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%            { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ─── Markdown Prose Override ───────────────────────────── */
+.prose-legal {
+  @apply prose prose-invert prose-sm max-w-none;
+}
+.prose-legal h1, .prose-legal h2, .prose-legal h3 {
+  @apply text-white font-semibold;
+}
+.prose-legal a { @apply text-primary-400 hover:text-primary-300; }
+.prose-legal code {
+  @apply bg-surface-600 text-primary-300 rounded px-1 py-0.5 text-xs font-mono;
+}
+.prose-legal blockquote {
+  @apply border-l-2 border-primary-500 bg-primary-500/5 rounded-r-lg pl-4 py-1;
+}
+.prose-legal strong { @apply text-white; }
+.prose-legal ul > li::marker { color: #6366f1; }
+.prose-legal table { @apply border-collapse; }
+.prose-legal th { @apply bg-surface-600 text-gray-300; }
+.prose-legal td { @apply border-surface-400; }
